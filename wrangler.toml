@@ -1,0 +1,21 @@
+name = "pompora-web"
+compatibility_date = "2026-01-01"
+compatibility_flags = ["nodejs_compat"]
+main = ".open-next/worker.js"
+
+routes = [
+  { pattern = "pompora.dev/*", zone_name = "pompora.dev" }
+]
+
+[observability]
+enabled = true
+
+[observability.logs]
+enabled = true
+
+[assets]
+directory = ".open-next/assets"
+
+[[d1_databases]]
+binding = "POMPORA_AUTH"
+database_name = "pompora-auth"

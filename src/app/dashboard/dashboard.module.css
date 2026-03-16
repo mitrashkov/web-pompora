@@ -1,0 +1,747 @@
+.page {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.85), transparent 36%),
+    linear-gradient(180deg, #f2eee7 0%, #f8f5f0 100%);
+  color: #171615;
+}
+
+.frame {
+  display: grid;
+  grid-template-columns: 214px minmax(0, 1fr);
+  gap: 20px;
+  min-height: 100vh;
+  padding: 16px;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: calc(100vh - 32px);
+  padding: 12px 0 8px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 2px 0 24px;
+}
+
+.brandLogo {
+  width: auto;
+  height: 84px;
+}
+
+.navGroups {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.quickLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-left: 6px;
+  border-left: 1px solid #cbc4b9;
+  padding-left: 14px;
+}
+
+.quickLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #65615a;
+  font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.quickLink:hover {
+  color: #141414;
+}
+
+.navGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.navLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #58554f;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.navLabelIcon {
+  width: 14px;
+  height: 14px;
+}
+
+.navTrack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-left: 6px;
+  border-left: 1px solid #cbc4b9;
+  padding-left: 14px;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #65615a;
+  font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.navItemActive {
+  color: #141414;
+  font-weight: 700;
+}
+
+.navItemMuted {
+  opacity: 0.76;
+}
+
+.navItemIndicator {
+  width: 7px;
+  height: 12px;
+  border-radius: 2px;
+  background: #141414;
+  box-shadow: 0 0 0 1px rgba(20, 20, 20, 0.08);
+}
+
+.accountShell {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid #d9d1c6;
+  background: rgba(255, 255, 255, 0.84);
+  color: #2c2a26;
+}
+
+.accountPanel {
+  border-bottom: 1px solid #ddd5cb;
+}
+
+.accountLinks {
+  display: flex;
+  flex-direction: column;
+}
+
+.accountLink,
+.accountLogoutButton {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px;
+  border-bottom: 1px solid #e7dfd4;
+  color: #2c2a26;
+  text-decoration: none;
+  background: transparent;
+  text-align: left;
+  font-size: 14px;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease,
+    transform 140ms ease;
+}
+
+.accountLink:hover,
+.accountLogoutButton:hover {
+  background: rgba(34, 31, 28, 0.06);
+  color: #1f1d1a;
+  transform: translateX(2px);
+}
+
+.accountLogoutDanger:hover {
+  color: rgb(244, 98, 98);
+}
+
+.accountLogoutDanger:hover .accountLinkIcon {
+  color: rgb(244, 98, 98);
+}
+
+.accountLogoutForm {
+  margin: 0;
+}
+
+.accountLogoutButton {
+  border: 0;
+  cursor: pointer;
+}
+
+.accountLinkIcon {
+  width: 14px;
+  height: 14px;
+  color: #6d685f;
+}
+
+.accountIdentity {
+  background: #efebe4;
+}
+
+.accountIdentityButton {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.accountIdentityButton:hover {
+  background: rgba(34, 31, 28, 0.05);
+}
+
+.accountAvatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  background: #3460ff;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.accountIdentityText {
+  min-width: 0;
+}
+
+.accountIdentityName {
+  color: #1f1d1a;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.accountIdentityEmail {
+  overflow: hidden;
+  color: #6f6a62;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.accountIdentityToggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #6f6a62;
+}
+
+.accountToggleIcon {
+  width: 14px;
+  height: 14px;
+}
+
+.workspace {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #e5ddd2;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow:
+    0 18px 40px rgba(74, 52, 22, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.workspace::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 1px 1px, rgba(154, 137, 112, 0.18) 1.1px, transparent 0) 0 0 / 14px 14px,
+    linear-gradient(180deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0) 42%);
+  opacity: 0.72;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  min-height: 100%;
+  padding: 18px 20px 20px;
+}
+
+.overview {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.hero {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  border-bottom: 1px solid #ece4da;
+  padding: 14px 8px 16px;
+}
+
+.titleCluster {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid #ded8cf;
+  background:
+    radial-gradient(circle at 34% 31%, #ffffff 0 18%, transparent 19%),
+    linear-gradient(180deg, #1f1f1f 0 48%, #f7f3ee 48% 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.48);
+}
+
+.breadcrumb {
+  color: #6e6961;
+  font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.pageTitle {
+  margin-top: 4px;
+  font-size: clamp(1.85rem, 2vw + 1rem, 2.35rem);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+}
+
+.heroActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.heroButton,
+.heroButtonPrimary {
+  height: 34px;
+  border-radius: 6px;
+  padding: 0 18px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.heroButton {
+  border: 1px solid #ddd5cb;
+  background: rgba(255, 255, 255, 0.9);
+  color: #292723;
+}
+
+.heroButtonPrimary {
+  border: 1px solid #111111;
+  background: #171717;
+  color: #fffdf8;
+}
+
+.subhero {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 0 8px;
+}
+
+.metaGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.metaLine {
+  color: #6f6a62;
+  font-size: 13px;
+}
+
+.metaValue {
+  color: #1d1c19;
+  font-weight: 600;
+}
+
+.statusActive {
+  color: #2ca561;
+  font-weight: 700;
+}
+
+.rangeTabs {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-top: 2px;
+  color: #6f6a62;
+  font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rangeTab {
+  position: relative;
+  padding-bottom: 7px;
+}
+
+.rangeTabActive {
+  color: #1c1b19;
+}
+
+.rangeTabActive::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: #1c1b19;
+}
+
+.mainGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 290px;
+  gap: 14px;
+}
+
+.leftColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.metricsGrid,
+.insightsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.insightsGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.panel {
+  border: 1px solid #ebe3d8;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 8px 18px rgba(74, 52, 22, 0.04);
+}
+
+.metricCard {
+  padding: 16px 18px;
+}
+
+.metricLabel,
+.panelTitle,
+.insightTitle {
+  color: #35322d;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.metricValueRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.metricValue {
+  color: #24231f;
+  font-size: clamp(2rem, 2vw + 1rem, 2.2rem);
+  font-weight: 500;
+  letter-spacing: -0.06em;
+}
+
+.metricChange,
+.metricChangeNegative {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.metricChange {
+  color: #2ca561;
+}
+
+.metricChangeNegative {
+  color: #d25555;
+}
+
+.chartCard {
+  overflow: hidden;
+}
+
+.panelHeader {
+  border-bottom: 1px solid #eee5da;
+  padding: 14px 18px;
+}
+
+.chartInner {
+  position: relative;
+  padding: 12px 16px 18px;
+}
+
+.chartArea {
+  position: relative;
+  height: 250px;
+}
+
+.chartGlow {
+  position: absolute;
+  top: 74px;
+  right: 56px;
+  left: 20px;
+  height: 88px;
+  border-radius: 999px;
+  background-image: radial-gradient(circle at 1px 1px, rgba(183, 168, 145, 0.28) 1px, transparent 0);
+  background-size: 8px 8px;
+  opacity: 0.65;
+}
+
+.chartSvg {
+  position: absolute;
+  inset: 0 44px 0 0;
+  width: calc(100% - 44px);
+  height: 100%;
+  overflow: visible;
+}
+
+.axisLabelList {
+  position: absolute;
+  top: 10px;
+  right: 0;
+  bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #5d5952;
+  font-size: 12px;
+}
+
+.xLabels {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  padding-right: 38px;
+  color: #625e57;
+  font-size: 11px;
+}
+
+.insightCard {
+  padding: 16px 18px;
+}
+
+.insightSubtext {
+  margin-top: 4px;
+  color: #8a857d;
+  font-size: 11px;
+}
+
+.meter {
+  position: relative;
+  height: 10px;
+  margin-top: 14px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #eceae6;
+}
+
+.meterFill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #d7ffe6 0%, #b2f4cf 55%, #73d68e 100%);
+}
+
+.meterSpark {
+  position: absolute;
+  top: -7px;
+  width: 16px;
+  height: 24px;
+  transform: translateX(-50%);
+}
+
+.meterSpark::before,
+.meterSpark::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 2px;
+  border-radius: 999px;
+  background: #36b56b;
+}
+
+.meterSpark::before {
+  left: 4px;
+  height: 20px;
+}
+
+.meterSpark::after {
+  left: 10px;
+  height: 16px;
+}
+
+.insightFooter {
+  margin-top: 12px;
+  color: #34322d;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.insightDescription {
+  margin-top: 10px;
+  color: #66615a;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.feedPanel {
+  display: flex;
+  flex-direction: column;
+}
+
+.feedBody {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+}
+
+.feedItem {
+  border-radius: 12px;
+  border: 1px solid transparent;
+  padding: 10px 12px;
+}
+
+.feedCritical {
+  background: #fff0f0;
+  border-color: #f0d3d3;
+}
+
+.feedWarning {
+  background: #fff6e7;
+  border-color: #f0dfb8;
+}
+
+.feedNeutral {
+  background: #f5f4f2;
+  border-color: #e6e1da;
+}
+
+.feedTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #9c3a3a;
+  font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.feedWarning .feedTag {
+  color: #a66c1f;
+}
+
+.feedNeutral .feedTag {
+  color: #6d6962;
+}
+
+.feedDot {
+  width: 8px;
+  height: 8px;
+  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+  background: currentColor;
+}
+
+.feedText {
+  margin-top: 8px;
+  color: #46423c;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+@media (max-width: 1100px) {
+  .frame {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    min-height: auto;
+    border-bottom: 1px solid #e5ddd2;
+    padding-bottom: 18px;
+  }
+
+  .navGroups {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .mainGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 820px) {
+  .frame {
+    padding: 10px;
+  }
+
+  .content {
+    padding: 14px;
+  }
+
+  .hero,
+  .subhero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .metricsGrid,
+  .insightsGrid,
+  .navGroups {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebarFooter {
+    flex-wrap: wrap;
+  }
+
+  .titleCluster {
+    align-items: flex-start;
+  }
+
+  .xLabels {
+    gap: 4px;
+    font-size: 10px;
+  }
+}
