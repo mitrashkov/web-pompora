@@ -14,6 +14,10 @@
   padding: 16px;
 }
 
+.frameCollapsed {
+  grid-template-columns: 78px minmax(0, 1fr);
+}
+
 .sidebar {
   display: flex;
   flex-direction: column;
@@ -25,13 +29,47 @@
 .brand {
   display: flex;
   align-items: center;
-  min-height: 32px;
-  padding: 2px 0 24px;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 58px;
+  padding: 6px 0 28px;
 }
 
 .brandLogo {
-  width: auto;
-  height: 84px;
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+
+.sidebarToggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #ddd5c8;
+  background: rgba(255, 255, 255, 0.48);
+  color: #5f5a52;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease,
+    border-color 140ms ease;
+}
+
+.sidebarToggle:hover {
+  border-color: #cfc5b7;
+  background: rgba(255, 255, 255, 0.74);
+  color: #1f1d1a;
+}
+
+.sidebarToggleIcon {
+  width: 16px;
+  height: 16px;
+}
+
+.sidebarCollapsed .navGroups,
+.sidebarCollapsed .accountShell {
+  display: none;
 }
 
 .navGroups {
