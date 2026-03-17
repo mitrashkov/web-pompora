@@ -1,11 +1,16 @@
 import { redirect } from "next/navigation"
+import { Bricolage_Grotesque } from "next/font/google"
 
 import { getCurrentUser } from "@/lib/session-user"
 
-import {
-  DashboardPageIntro,
-  DashboardPanel,
-} from "@/app/dashboard/dashboard-ui"
+import { DashboardPageIntro, dashboardPanelClass } from "@/app/dashboard/dashboard-ui"
+
+import ProfileWorkspacePanel from "./ProfileWorkspacePanel"
+
+const bricolageGrotesque = Bricolage_Grotesque({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+})
 
 export default async function ProfilePage() {
   const user = await getCurrentUser()
@@ -13,45 +18,37 @@ export default async function ProfilePage() {
     redirect("/login")
   }
 
+  const name = typeof user.name === "string" && user.name.trim() ? user.name.trim() : "Pompora User"
+  const email = typeof user.email === "string" ? user.email : ""
+
   return (
-    <div className="space-y-4">
+    <div className="flex min-h-[calc(100vh-170px)] flex-col px-2">
       <DashboardPageIntro title="Settings / Profile" />
 
-      <DashboardPanel
-        title="Profile management"
-        description="Change your name and profile picture."
-      >
-        <div className="grid gap-4 md:grid-cols-2">
-          <div>
-            <label className="text-sm font-medium text-[#35322d]">Name</label>
-            <input
-              defaultValue="Alex"
-              className="mt-2 w-full rounded-[14px] border border-[#ece3d6] bg-[#faf7f2] px-4 py-3 text-sm"
-            />
-          </div>
+      <div className="flex flex-1 items-center justify-center py-8">
+        <section
+          className={`${dashboardPanelClass} w-full max-w-[78rem] border-[#e6dfd4] bg-[linear-gradient(180deg,#f7f1e6_0%,#f4ede1_100%)] px-6 py-7 sm:px-8 sm:py-8`}
+        >
+          <div className="mx-auto w-full max-w-[69rem] space-y-8">
+            <div className="text-center">
+              <div className="font-mono text-[0.85rem] uppercase tracking-[0.16em] text-[#8d8578]">
+                Profile Settings
+              </div>
+              <h1
+                className={`${bricolageGrotesque.className} mt-4 text-[2.45rem] tracking-[-0.06em] text-[#201d1a] sm:text-[2.9rem]`}
+              >
+                Personal profile, workspace defaults, and notification preferences
+              </h1>
+              <p className="mx-auto mt-3 max-w-3xl text-[1rem] leading-7 text-[#645f57]">
+                Shape how your account appears, how your workspace defaults behave, and how Pompora
+                keeps you informed.
+              </p>
+            </div>
 
-          <div>
-            <label className="text-sm font-medium text-[#35322d]">Email</label>
-            <input
-              defaultValue={typeof user.email === "string" ? user.email : ""}
-              className="mt-2 w-full rounded-[14px] border border-[#ece3d6] bg-[#faf7f2] px-4 py-3 text-sm"
-            />
+            <ProfileWorkspacePanel name={name} email={email} />
           </div>
-        </div>
-
-        <div className="mt-5 rounded-[14px] border border-[#ece3d6] bg-[#faf7f2] px-4 py-4">
-          <div className="text-sm font-semibold text-[#35322d]">Profile picture</div>
-          <div className="mt-3 flex flex-wrap items-center gap-3">
-            <div className="h-14 w-14 rounded-full border border-[#ddd5cb] bg-[linear-gradient(180deg,#1f1f1f_0_48%,#f7f3ee_48%_100%)]" />
-            <button
-              type="button"
-              className="inline-flex h-10 items-center justify-center rounded-md border border-[#ddd5cb] bg-white px-4 text-sm font-semibold uppercase tracking-[0.12em] text-[#292723]"
-            >
-              Change picture
-            </button>
-          </div>
-        </div>
-      </DashboardPanel>
+        </section>
+      </div>
     </div>
   )
 }
