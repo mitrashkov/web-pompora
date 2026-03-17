@@ -75,12 +75,9 @@ export default async function ApiKeysPage() {
   }
 
   const newestRow = rows[0] || null
-  const planLabel = formatPlan(newestRow?.plan || usage.plan)
   const activeKeyCount = rows.filter((row) => row.status !== "revoked").length
-  const currentKeyLabel = newestRow ? maskApiKeyFromLast4(newestRow.key_last4) : "No key generated yet"
   const rotationDate = newestRow ? formatDate(newestRow.created_at) : "Pending setup"
   const lastActivity = newestRow ? formatDateTime(newestRow.last_used) : "No activity yet"
-  const keyState = newestRow ? "Live" : "Not generated"
 
   return (
     <div className="flex min-h-[calc(100vh-170px)] flex-col px-2">
@@ -125,19 +122,19 @@ export default async function ApiKeysPage() {
 
                     <article className="border border-[#e7dece] bg-[rgba(255,255,255,0.32)] px-4 py-4">
                       <div className="font-mono text-[0.72rem] uppercase tracking-[0.16em] text-[#8d8578]">
-                        Current plan
+                        Last activity
                       </div>
-                      <div className="mt-3 text-[1.25rem] tracking-[-0.04em] text-[#201d1a]">
-                        {planLabel}
+                      <div className="mt-3 text-[1rem] leading-6 text-[#201d1a]">
+                        {lastActivity}
                       </div>
                     </article>
 
                     <article className="border border-[#e7dece] bg-[rgba(255,255,255,0.32)] px-4 py-4">
                       <div className="font-mono text-[0.72rem] uppercase tracking-[0.16em] text-[#8d8578]">
-                        Key state
+                        Last rotation
                       </div>
-                      <div className="mt-3 text-[1.25rem] tracking-[-0.04em] text-[#201d1a]">
-                        {keyState}
+                      <div className="mt-3 text-[1rem] leading-6 text-[#201d1a]">
+                        {rotationDate}
                       </div>
                     </article>
                   </div>
@@ -157,41 +154,6 @@ export default async function ApiKeysPage() {
                   <RegenerateButton hasKey={rows.length > 0} />
                 </div>
               </div>
-            </section>
-
-            <section className="grid gap-4 lg:grid-cols-[1.08fr_0.92fr]">
-              <article className="border border-[#e7dece] bg-[rgba(255,255,255,0.28)] px-5 py-5">
-                <div className="font-mono text-[0.78rem] uppercase tracking-[0.16em] text-[#8d8578]">
-                  Current key
-                </div>
-
-                <div className="mt-5 border border-[#e4dacd] bg-[rgba(255,255,255,0.44)] px-4 py-4 font-mono text-[1rem] text-[#201d1a]">
-                  {currentKeyLabel}
-                </div>
-
-                <div className="mt-4 max-w-2xl text-[0.96rem] leading-7 text-[#6b655d]">
-                  This key is designed for server-side use. Rotate it whenever a secret is exposed,
-                  a deployment changes, or you want a fresh credential for a new environment.
-                </div>
-              </article>
-
-              <article className="border border-[#e7dece] bg-[rgba(255,255,255,0.22)] px-5 py-5">
-                <div className="font-mono text-[0.78rem] uppercase tracking-[0.16em] text-[#8d8578]">
-                  Key usage statistics
-                </div>
-
-                <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                  <div className="border border-[#e6ddd1] bg-[rgba(255,255,255,0.36)] px-4 py-4">
-                    <div className="text-[0.84rem] text-[#7b7368]">Last activity</div>
-                    <div className="mt-2 text-[1rem] leading-6 text-[#201d1a]">{lastActivity}</div>
-                  </div>
-
-                  <div className="border border-[#e6ddd1] bg-[rgba(255,255,255,0.36)] px-4 py-4">
-                    <div className="text-[0.84rem] text-[#7b7368]">Last rotation</div>
-                    <div className="mt-2 text-[1rem] leading-6 text-[#201d1a]">{rotationDate}</div>
-                  </div>
-                </div>
-              </article>
             </section>
 
             <section className="border border-[#e7dece] bg-[rgba(255,255,255,0.22)]">

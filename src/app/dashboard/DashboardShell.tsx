@@ -76,14 +76,16 @@ export default function DashboardShell({
         <aside className={`${styles.sidebar} ${sidebarCollapsed ? styles.sidebarCollapsed : ""}`}>
           <div>
             <div className={styles.brand}>
-              <Image
-                src="/pompora_logo.svg"
-                alt="Pompora"
-                width={58}
-                height={58}
-                className={styles.brandLogo}
-                priority
-              />
+              <div className={styles.brandMark}>
+                <Image
+                  src="/pompora_logo_transparent.svg"
+                  alt="Pompora"
+                  width={72}
+                  height={72}
+                  className={styles.brandLogo}
+                  priority
+                />
+              </div>
               <button
                 type="button"
                 className={styles.sidebarToggle}
