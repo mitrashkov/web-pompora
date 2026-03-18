@@ -13,8 +13,6 @@ import {
   type LucideIcon,
   LogOut,
   Megaphone,
-  PanelLeftClose,
-  PanelLeftOpen,
 } from "lucide-react"
 
 import styles from "./dashboard.module.css"
@@ -68,12 +66,11 @@ export default function DashboardShell({
 }: DashboardShellProps) {
   const pathname = usePathname()
   const [accountOpen, setAccountOpen] = useState(false)
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
 
   return (
     <div className={styles.page}>
-      <div className={`${styles.frame} ${sidebarCollapsed ? styles.frameCollapsed : ""}`}>
-        <aside className={`${styles.sidebar} ${sidebarCollapsed ? styles.sidebarCollapsed : ""}`}>
+      <div className={styles.frame}>
+        <aside className={styles.sidebar}>
           <div>
             <div className={styles.brand}>
               <div className={styles.brandMark}>
@@ -86,19 +83,6 @@ export default function DashboardShell({
                   priority
                 />
               </div>
-              <button
-                type="button"
-                className={styles.sidebarToggle}
-                onClick={() => setSidebarCollapsed((value) => !value)}
-                aria-label={sidebarCollapsed ? "Show navigation" : "Hide navigation"}
-                aria-expanded={!sidebarCollapsed}
-              >
-                {sidebarCollapsed ? (
-                  <PanelLeftOpen className={styles.sidebarToggleIcon} strokeWidth={1.8} />
-                ) : (
-                  <PanelLeftClose className={styles.sidebarToggleIcon} strokeWidth={1.8} />
-                )}
-              </button>
             </div>
 
             <nav className={styles.navGroups} aria-label="Dashboard">
