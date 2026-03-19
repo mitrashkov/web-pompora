@@ -28,6 +28,7 @@ export default function ProfileWorkspacePanel({ name, email }: Props) {
   const [lastName, setLastName] = useState(parsedName.lastName)
   const [displayName, setDisplayName] = useState(name)
   const [emailValue, setEmailValue] = useState(email)
+  const [emailDraft, setEmailDraft] = useState("")
   const [productUpdates, setProductUpdates] = useState(true)
   const [usageDigest, setUsageDigest] = useState(true)
   const [billingAlerts, setBillingAlerts] = useState(true)
@@ -91,37 +92,42 @@ export default function ProfileWorkspacePanel({ name, email }: Props) {
         </article>
       </section>
 
-      <section className="grid gap-5 xl:grid-cols-[1.08fr_0.92fr]">
+      <section>
         <article className="border border-[#e7dece] bg-[rgba(255,255,255,0.26)] px-5 py-5">
           <div className="flex flex-col gap-3 border-b border-[#e8dfd2] pb-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <div className="font-mono text-[0.78rem] uppercase tracking-[0.16em] text-[#8d8578]">
-                Personal details
-              </div>
-              <div className="mt-2 max-w-2xl text-[0.98rem] leading-7 text-[#665f57]">
-                Update the details that define how your profile appears across your workspace and
-                notifications.
+                Other
               </div>
             </div>
-
-            <button
-              type="button"
-              onClick={() => stageSave("Profile details staged for local testing.")}
-              className="inline-flex h-11 items-center justify-center border border-[#d0c5b7] bg-[rgba(255,255,255,0.58)] px-4 text-[0.92rem] font-medium text-[#4b463f] transition hover:bg-[rgba(255,255,255,0.8)] hover:text-[#201d1a]"
-            >
-              Save changes
-            </button>
           </div>
 
-          <div className="mt-5 grid gap-4 md:grid-cols-2">
-            <label className="block md:col-span-2">
-              <span className="text-[0.88rem] text-[#736d63]">Email</span>
-              <input
-                value={emailValue}
-                onChange={(event) => setEmailValue(event.target.value)}
-                className="mt-2 h-12 w-full border border-[#e3dbcf] bg-[rgba(255,255,255,0.46)] px-4 text-[0.96rem] text-[#201d1a] outline-none transition focus:border-[#bca98f]"
-              />
-            </label>
+          <div className="mt-5">
+            <div className="flex flex-col gap-3 lg:flex-row lg:items-end">
+              <label className="block min-w-0 flex-1">
+                <span className="text-[0.88rem] text-[#736d63]">Email</span>
+                <input
+                  value={emailDraft}
+                  onChange={(event) => setEmailDraft(event.target.value)}
+                  placeholder={email}
+                  className="mt-2 h-12 w-full border border-[#e3dbcf] bg-[rgba(255,255,255,0.46)] px-4 text-[0.96rem] text-[#201d1a] outline-none transition focus:border-[#bca98f]"
+                />
+              </label>
+
+              <button
+                type="button"
+                onClick={() => {
+                  if (emailDraft.trim()) {
+                    setEmailValue(emailDraft.trim())
+                    setEmailDraft("")
+                  }
+                  stageSave("Email change staged for local testing.")
+                }}
+                className="inline-flex h-12 items-center justify-center border border-[#d0c5b7] bg-[rgba(255,255,255,0.58)] px-4 text-[0.92rem] font-medium text-[#4b463f] transition hover:bg-[rgba(255,255,255,0.8)] hover:text-[#201d1a]"
+              >
+                Update email
+              </button>
+            </div>
           </div>
 
           {savedMessage ? <div className="mt-4 text-[0.92rem] text-[#2c8b57]">{savedMessage}</div> : null}

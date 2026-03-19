@@ -37,12 +37,8 @@ export default async function ProfilePage() {
               <h1
                 className={`${bricolageGrotesque.className} mt-4 text-[2.45rem] tracking-[-0.06em] text-[#201d1a] sm:text-[2.9rem]`}
               >
-                Personal profile, workspace defaults, and notification preferences
+                Settings
               </h1>
-              <p className="mx-auto mt-3 max-w-3xl text-[1rem] leading-7 text-[#645f57]">
-                Shape how your account appears, how your workspace defaults behave, and how Pompora
-                keeps you informed.
-              </p>
             </div>
 
             <ProfileWorkspacePanel name={name} email={email} />
