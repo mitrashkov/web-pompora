@@ -1,11 +1,16 @@
 import { redirect } from "next/navigation"
+import { Bricolage_Grotesque } from "next/font/google"
 
 import { getCurrentUser } from "@/lib/session-user"
 
-import {
-  DashboardPageIntro,
-  DashboardPanel,
-} from "@/app/dashboard/dashboard-ui"
+import { DashboardPageIntro, dashboardPanelClass } from "@/app/dashboard/dashboard-ui"
+
+import SecurityWorkspacePanel from "./SecurityWorkspacePanel"
+
+const bricolageGrotesque = Bricolage_Grotesque({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+})
 
 export default async function SecurityPage() {
   const user = await getCurrentUser()
@@ -13,29 +18,32 @@ export default async function SecurityPage() {
     redirect("/login")
   }
 
+  const email = typeof user.email === "string" ? user.email : ""
+
   return (
-    <div className="space-y-4">
+    <div className="flex min-h-[calc(100vh-170px)] flex-col px-2">
       <DashboardPageIntro title="Settings / Security" />
 
-      <DashboardPanel
-        title="Security"
-        description="Manage 2FA and password settings."
-      >
-        <div className="flex flex-wrap gap-3">
-          <button
-            type="button"
-            className="inline-flex h-10 items-center justify-center rounded-md border border-[#ddd5cb] bg-white px-4 text-sm font-semibold uppercase tracking-[0.12em] text-[#292723]"
-          >
-            Enable 2FA
-          </button>
-          <button
-            type="button"
-            className="inline-flex h-10 items-center justify-center rounded-md border border-[#ddd5cb] bg-white px-4 text-sm font-semibold uppercase tracking-[0.12em] text-[#292723]"
-          >
-            Change password
-          </button>
-        </div>
-      </DashboardPanel>
+      <div className="flex flex-1 items-center justify-center py-8">
+        <section
+          className={`${dashboardPanelClass} w-full max-w-[78rem] border-[#e6dfd4] bg-[linear-gradient(180deg,#f7f1e6_0%,#f4ede1_100%)] px-6 py-7 sm:px-8 sm:py-8`}
+        >
+          <div className="mx-auto w-full max-w-[69rem] space-y-8">
+            <div className="text-center">
+              <div className="font-mono text-[0.85rem] uppercase tracking-[0.16em] text-[#8d8578]">
+                Security
+              </div>
+              <h1
+                className={`${bricolageGrotesque.className} mt-4 text-[2.45rem] tracking-[-0.06em] text-[#201d1a] sm:text-[2.9rem]`}
+              >
+                Secure access and account protection
+              </h1>
+            </div>
+
+            <SecurityWorkspacePanel email={email} />
+          </div>
+        </section>
+      </div>
     </div>
   )
 }

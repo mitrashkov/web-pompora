@@ -6,7 +6,11 @@ import { redirect } from "next/navigation"
 import { signIn, testSignIn } from "@/app/auth/actions"
 import OAuthButtonsClient from "@/app/auth/OAuthButtonsClient"
 import { getCurrentUser } from "@/lib/session-user"
-import { isTestLoginEnabled, TEST_LOGIN_EMAIL, TEST_LOGIN_PASSWORD } from "@/lib/test-login"
+import {
+  getCurrentTestLoginPassword,
+  isTestLoginEnabled,
+  TEST_LOGIN_EMAIL,
+} from "@/lib/test-login"
 
 function sanitizeNext(nextRaw: string | null) {
   const next = String(nextRaw || "").trim()
@@ -31,6 +35,7 @@ export default async function LoginPage({
   const error = typeof sp.error === "string" ? sp.error : undefined
   const message = typeof sp.message === "string" ? sp.message : undefined
   const testLoginEnabled = isTestLoginEnabled()
+  const testLoginPassword = getCurrentTestLoginPassword()
 
   return (
     <div className="min-h-screen">
@@ -75,12 +80,12 @@ export default async function LoginPage({
                 </div>
                 <div className="mt-3 space-y-1 font-mono text-xs text-emerald-950">
                   <div>Email: {TEST_LOGIN_EMAIL}</div>
-                  <div>Password: {TEST_LOGIN_PASSWORD}</div>
+                  <div>Password: {testLoginPassword}</div>
                 </div>
                 <form action={testSignIn} className="mt-4">
                   <input type="hidden" name="next" value={next} />
                   <input type="hidden" name="email" value={TEST_LOGIN_EMAIL} />
-                  <input type="hidden" name="password" value={TEST_LOGIN_PASSWORD} />
+                  <input type="hidden" name="password" value={testLoginPassword} />
                   <button
                     type="submit"
                     className="inline-flex h-10 items-center justify-center rounded-md bg-emerald-600 px-4 text-sm font-medium text-white hover:bg-emerald-700"
