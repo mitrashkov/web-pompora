@@ -71,7 +71,7 @@ export default function SecurityWorkspacePanel({ email }: Props) {
     <div className="space-y-5">
       <section className="grid gap-5 xl:grid-cols-[1.08fr_0.92fr]">
         <article className="border border-[#e7dece] bg-[rgba(255,255,255,0.26)] px-5 py-5">
-          <div className="flex flex-col gap-3 border-b border-[#e8dfd2] pb-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex flex-col gap-3 pb-1 sm:flex-row sm:items-end sm:justify-between">
             <div className="font-mono text-[0.78rem] uppercase tracking-[0.16em] text-[#8d8578]">
               Two-factor authentication
             </div>
@@ -85,33 +85,14 @@ export default function SecurityWorkspacePanel({ email }: Props) {
           </div>
 
           <div className="mt-5 space-y-4">
-            <div className="border border-[#e4dacd] bg-[rgba(255,255,255,0.42)] px-4 py-4">
-              <div className="text-[1rem] text-[#201d1a]">Add a second verification step</div>
-              <div className="mt-2 text-[0.95rem] leading-7 text-[#665f57]">
-                Use an authenticator app or recovery method to reduce the risk of unauthorized
-                access if your password is ever exposed.
-              </div>
-            </div>
-
-            <div className="grid gap-3 sm:grid-cols-2">
-              <div className="border border-[#e4dacd] bg-[rgba(255,255,255,0.38)] px-4 py-4">
-                <div className="text-[0.82rem] text-[#7b7368]">Status</div>
-                <div className="mt-2 text-[1rem] text-[#201d1a]">Disabled</div>
-              </div>
-              <div className="border border-[#e4dacd] bg-[rgba(255,255,255,0.38)] px-4 py-4">
-                <div className="text-[0.82rem] text-[#7b7368]">Recovery method</div>
-                <div className="mt-2 text-[1rem] text-[#201d1a]">Email fallback</div>
-              </div>
-            </div>
+            {verificationMessage ? (
+              <div className="text-[0.92rem] text-[#2c8b57]">{verificationMessage}</div>
+            ) : null}
           </div>
-
-          {verificationMessage ? (
-            <div className="mt-4 text-[0.92rem] text-[#2c8b57]">{verificationMessage}</div>
-          ) : null}
         </article>
 
         <article className="border border-[#e7dece] bg-[rgba(255,255,255,0.22)] px-5 py-5">
-          <div className="flex flex-col gap-3 border-b border-[#e8dfd2] pb-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex flex-col gap-3 pb-1 sm:flex-row sm:items-end sm:justify-between">
             <div className="font-mono text-[0.78rem] uppercase tracking-[0.16em] text-[#8d8578]">
               Password
             </div>
@@ -129,24 +110,7 @@ export default function SecurityWorkspacePanel({ email }: Props) {
           </div>
 
           <div className="mt-5 space-y-4">
-            <div className="border border-[#e4dacd] bg-[rgba(255,255,255,0.42)] px-4 py-4">
-              <div className="text-[1rem] text-[#201d1a]">Use a strong unique password</div>
-              <div className="mt-2 text-[0.95rem] leading-7 text-[#665f57]">
-                Rotate passwords periodically and avoid reusing them across tools, browsers, or
-                personal accounts.
-              </div>
-            </div>
-
-            <div className="grid gap-3 sm:grid-cols-2">
-              <div className="border border-[#e4dacd] bg-[rgba(255,255,255,0.38)] px-4 py-4">
-                <div className="text-[0.82rem] text-[#7b7368]">Password status</div>
-                <div className="mt-2 text-[1rem] text-[#201d1a]">Available to update</div>
-              </div>
-              <div className="border border-[#e4dacd] bg-[rgba(255,255,255,0.38)] px-4 py-4">
-                <div className="text-[0.82rem] text-[#7b7368]">Suggested action</div>
-                <div className="mt-2 text-[1rem] text-[#201d1a]">Rotate if shared elsewhere</div>
-              </div>
-            </div>
+            {passwordSuccess ? <div className="text-[0.92rem] text-[#2c8b57]">{passwordSuccess}</div> : null}
           </div>
         </article>
       </section>
